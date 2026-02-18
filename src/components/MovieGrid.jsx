@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import '../styles.css'
-import moviesData from '../assets/movies.json'
+
 import MovieCard from './MovieCard'
 
-export default function MovieGrid() {
+export default function MovieGrid({movies, watchlist, toggleWatchlist}) {
 
-  const [movies, setMovies] = useState(moviesData);
   const [searchTerm, setSearchTerm] = useState("");
   const [genre, setGenre] = useState("All Genres");
   const [rating, setRating] = useState("All");
@@ -56,14 +55,6 @@ export default function MovieGrid() {
   );
 
 
-
-  // useEffect(() => {
-  //   fetch("movies.json"
-  //   .then(response => response.json())
-  //   .then(data => setMovies(data))
-  //   .catch(error => console.error('Error fetching movies:', error));
-  // }, []);
-
   return (
     <>
       <input type="text" className="search-input" value={searchTerm} onChange={handleSearchChange} placeholder="Search movies..."/>
@@ -90,7 +81,7 @@ export default function MovieGrid() {
       </div>
       <div className="movies-grid">
         {filteredMovies.map((movie) => (
-          <MovieCard movie={movie} key={movie.id}></MovieCard>
+          <MovieCard movie={movie} key={movie.id} isWatchlisted={watchlist.includes(movie.id)} toggleWatchlist={toggleWatchlist} ></MovieCard>
         ))}
       </div>
     </>
